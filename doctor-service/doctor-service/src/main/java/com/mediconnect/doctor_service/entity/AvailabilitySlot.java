@@ -1,6 +1,8 @@
 package com.mediconnect.doctor_service.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 
@@ -18,8 +20,9 @@ public class AvailabilitySlot {
 
     private boolean available = true;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "doctor_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Doctor doctor;
 
     public AvailabilitySlot() {

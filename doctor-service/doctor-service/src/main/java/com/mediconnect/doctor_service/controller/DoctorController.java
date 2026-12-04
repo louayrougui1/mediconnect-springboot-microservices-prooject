@@ -1,6 +1,8 @@
 package com.mediconnect.doctor_service.controller;
 
 import com.mediconnect.doctor_service.dto.CreateDoctorRequest;
+import com.mediconnect.doctor_service.dto.DoctorResponse;
+import com.mediconnect.doctor_service.dto.UpdateDoctorRequest;
 import com.mediconnect.doctor_service.entity.Doctor;
 import com.mediconnect.doctor_service.service.DoctorService;
 import jakarta.validation.Valid;
@@ -19,27 +21,27 @@ public class DoctorController {
     }
 
     @GetMapping("api/doctors")
-    public List<Doctor> getDoctors() {
+    public List<DoctorResponse> getDoctors() {
         return doctorService.getDoctors();
     }
 
     @GetMapping("/api/doctors/{id}")
-    public Doctor getDoctorById(@PathVariable Long id) {
-        return doctorService.getDoctorById(id);
+    public DoctorResponse getDoctorById(@PathVariable Long id) {
+        return doctorService.getDoctorResponseById(id);
     }
 
     @PostMapping("/api/doctors")
-    public ResponseEntity<Doctor> createDoctor(
+    public ResponseEntity<DoctorResponse> createDoctor(
             @Valid @RequestBody CreateDoctorRequest request
     ) {
-        Doctor doctor = doctorService.createDoctor(request);
+        DoctorResponse doctor = doctorService.createDoctor(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(doctor);
     }
 
     @PutMapping("/api/doctors/{id}")
-    public Doctor updateDoctor(
+    public DoctorResponse updateDoctor(
             @PathVariable Long id,
-            @Valid @RequestBody CreateDoctorRequest request
+            @Valid @RequestBody UpdateDoctorRequest request
     ) {
         return doctorService.updateDoctor(id, request);
     }
@@ -48,5 +50,6 @@ public class DoctorController {
         doctorService.deleteDoctor(id);
         return ResponseEntity.noContent().build();
     }
+
 
 }

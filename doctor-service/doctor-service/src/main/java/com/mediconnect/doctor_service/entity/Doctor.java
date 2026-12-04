@@ -11,8 +11,8 @@ public class Doctor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long userId;
-    private String name;
+    @Column(unique = true, nullable = false)
+    private Long userId;    private String name;
     private String specialty;
     private String email;
     private String phone;
