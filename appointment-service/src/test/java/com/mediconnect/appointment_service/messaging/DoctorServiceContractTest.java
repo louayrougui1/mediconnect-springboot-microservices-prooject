@@ -1,3 +1,4 @@
+
 package com.mediconnect.appointment_service.messaging;
 
 import tools.jackson.databind.JsonNode;
@@ -14,18 +15,27 @@ class DoctorServiceContractTest {
     @Test
     void shouldGetAllDoctorsMatchingExpectedContract() {
 
+        System.out.println("=== Doctor Service Contract Test ===");
+        System.out.println("Sending GET request to API Gateway...");
+        System.out.println("URL: http://localhost:8083/api/doctors");
+
         JsonNode doctors = restClient
                 .get()
                 .uri("/api/doctors")
                 .retrieve()
                 .body(JsonNode.class);
 
-        // Response must be a JSON array
+        System.out.println("Response received successfully!");
+
         assertNotNull(doctors);
         assertTrue(doctors.isArray());
 
-        // Verify the structure of each doctor
+        System.out.println("Response is a JSON array.");
+        System.out.println("Number of doctors: " + doctors.size());
+
         for (JsonNode doctor : doctors) {
+
+            System.out.println("\nChecking doctor: " + doctor);
 
             assertTrue(doctor.hasNonNull("id"));
             assertTrue(doctor.get("id").isNumber());
@@ -43,6 +53,12 @@ class DoctorServiceContractTest {
             assertTrue(doctor.has("phone"));
             assertTrue(doctor.has("bio"));
             assertTrue(doctor.has("consultationFee"));
+
+            System.out.println("Doctor ID: " + doctor.get("id"));
+            System.out.println("Doctor name: " + doctor.get("name"));
+            System.out.println("All contract checks passed for this doctor!");
         }
+
+        System.out.println("\n=== CONTRACT TEST PASSED ===");
     }
 }
